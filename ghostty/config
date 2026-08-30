@@ -1,0 +1,35 @@
+# Ghostty — native tabs/splits, defaults wherever possible.
+# Only settings that differ from `ghostty +show-config --default` live here.
+
+# Restore windows, tabs, splits and their cwd after quit/relaunch (macOS only).
+window-save-state = always
+
+# ── Appearance ────────────────────────────────────────────────
+theme = iTerm2 Tango Dark
+font-size = 14
+window-padding-x = 8
+window-padding-y = 6
+cursor-style = block
+cursor-style-blink = false
+# Explicit cursor colors: with these unset Ghostty inverts the cell, which on
+# Neovim's CurSearch (near-black fg on yellow) yields a black block that hides
+# the character under the cursor.
+cursor-color = #fcfcfa
+cursor-text = #19181a
+
+# Rescue unreadable low-contrast text: this theme sets palette 0 (black) = the
+# #000000 background, so bold-black (SGR 1;30, e.g. Ansible's "FAILED - RETRYING"
+# lines, git/diff dim text) renders invisible. minimum-contrast nudges any
+# too-close fg/bg pair to a readable ratio without touching the palette itself.
+# 1 = off · ~1.1 = gentle · 3 = comfortably readable · higher = harsher. Tune to taste.
+minimum-contrast = 3
+
+# ── iTerm-style global hotkey ─────────────────────────────────
+# Stay resident so F10 can summon the app from anywhere; F10 hides/reveals
+# the whole app (full windows with tabs + splits), not the quick terminal.
+quit-after-last-window-closed = false
+# One global binding does BOTH show and hide when the macOS global event tap
+# is healthy. If it only hides OR only shows, the Accessibility permission is
+# stale — reset it: `tccutil reset Accessibility com.mitchellh.ghostty`, then
+# relaunch Ghostty and re-grant. (Ghostty macOS bug, see issue #5872.)
+keybind = global:f10=toggle_visibility

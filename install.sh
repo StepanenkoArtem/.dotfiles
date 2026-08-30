@@ -3,6 +3,7 @@
 #
 # What this script does:
 #   1. Symlink ~/.config/nvim    -> $REPO_DIR/nvim
+#   2. Symlink ~/.config/ghostty -> $REPO_DIR/ghostty
 
 set -euo pipefail
 
@@ -34,6 +35,7 @@ link() {
 
 # --- Step 1: symlinks --------------------------------------------------------
 link "$REPO_DIR/nvim" "$HOME/.config/nvim"
+link "$REPO_DIR/ghostty" "$HOME/.config/ghostty"
 
 
 echo
