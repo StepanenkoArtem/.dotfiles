@@ -114,6 +114,8 @@ return {
           },
         },
         rust_analyzer = { enabled = false },
+        -- formatting is done by conform; the mason npm package also often ships without its native binding
+        oxfmt = { enabled = false },
         ruff = {
           cmd_env = { RUFF_TRACE = "messages" },
           init_options = {
