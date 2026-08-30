@@ -7,7 +7,6 @@ My personal config files, portable across machines.
 ```
 .dotfiles/
 ├── nvim/          # Neovim (LazyVim) config — symlinked to ~/.config/nvim
-├── tmux/          # tmux config — tmux.conf symlinked to ~/.tmux.conf
 ├── install.sh     # bootstrap script for a fresh machine
 ├── LICENSE
 └── README.md
@@ -21,13 +20,12 @@ cd ~/.dotfiles
 ./install.sh
 ```
 
-Then start tmux and press `prefix + I` (capital i) to install tmux plugins via TPM.
 Neovim will auto-install LazyVim plugins on first launch.
 
 ## Editing
 
-Edit files directly inside `~/.dotfiles/` — `~/.config/nvim` and `~/.tmux.conf`
-are symlinks, so changes are seen immediately. Reload tmux with `prefix + r`.
+Edit files directly inside `~/.dotfiles/` — `~/.config/nvim` is a symlink, so
+changes are seen immediately.
 
 ## Adding a new tool
 
