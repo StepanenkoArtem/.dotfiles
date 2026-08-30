@@ -21,8 +21,12 @@ cursor-text = #19181a
 # #000000 background, so bold-black (SGR 1;30, e.g. Ansible's "FAILED - RETRYING"
 # lines, git/diff dim text) renders invisible. minimum-contrast nudges any
 # too-close fg/bg pair to a readable ratio without touching the palette itself.
-# 1 = off · ~1.1 = gentle · 3 = comfortably readable · higher = harsher. Tune to taste.
-minimum-contrast = 3
+# 1 = off · ~1.1 = gentle · 3 = comfortably readable · higher = harsher.
+# CAUTION: values ≥ ~1.3 also recolor the CURSOR — the near-white cursor on
+# Neovim's yellow CurSearch bg is ratio ~1.27, so minimum-contrast = 3 forced
+# it to a black block on every search match. 1.1 still fixes invisible
+# bold-black text without touching the cursor.
+minimum-contrast = 1.1
 
 # ── iTerm-style global hotkey ─────────────────────────────────
 # Stay resident so F10 can summon the app from anywhere; F10 hides/reveals
