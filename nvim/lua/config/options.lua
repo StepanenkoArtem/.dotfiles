@@ -3,7 +3,7 @@
 -- Add any additional options here
 --
 vim.o.spell = true
-vim.o.spelllang = "en_us"
+vim.o.spelllang = "en_us,uk"
 vim.o.linebreak = true
 vim.g.autoformat = false
 vim.opt.wrap = false
