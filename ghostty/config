@@ -28,6 +28,16 @@ cursor-text = #19181a
 # bold-black text without touching the cursor.
 minimum-contrast = 1.1
 
+# ── tmux-style copy ───────────────────────────────────────────
+# Selecting with the mouse copies straight to the macOS clipboard. The default
+# `true` targets the selection clipboard, which macOS lacks, so ⌘V gets nothing.
+copy-on-select = clipboard
+# `y` yanks the selection like tmux copy-mode. `performable:` consumes the key
+# only while a selection exists; otherwise `y` is typed as usual.
+keybind = performable:y=copy_to_clipboard
+# Drop the highlight after a yank, as tmux does.
+selection-clear-on-copy = true
+
 # ── iTerm-style global hotkey ─────────────────────────────────
 # Stay resident so F10 can summon the app from anywhere; F10 hides/reveals
 # the whole app (full windows with tabs + splits), not the quick terminal.
