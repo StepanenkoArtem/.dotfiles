@@ -1,0 +1,11 @@
+id = "local.reviewr-autoopen"
+name = "reviewr-autoopen"
+version = "0.1.0"
+min_herdr_version = "0.9.0"
+platforms = ["macos", "linux"]
+description = "Open a reviewr pane in every new workspace whose directory is a git repo."
+
+# reviewr itself auto-opens only for worktree workspaces; this covers the plain ones.
+[[events]]
+on = "workspace.created"
+command = ["bash", "open.sh"]

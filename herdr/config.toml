@@ -1,0 +1,47 @@
+onboarding = false
+
+# Keybindings ported from the old tmux.conf (~/projects/.dotfiles history, 872b958^:tmux/tmux.conf).
+# Bindings not listed here keep herdr defaults, which already match tmux:
+# c new tab, n/p next/prev tab, 1..9 switch tab, x close pane, h/j/k/l focus pane, w picker, ? help.
+[keys]
+# set -g prefix C-a
+prefix = "ctrl+a"
+
+# bind r source-file ~/.tmux.conf
+reload_config = "prefix+r"
+resize_mode = "prefix+shift+r" # herdr default was prefix+r
+
+# bind s choose-tree
+workspace_picker = "prefix+s"
+settings = "prefix+shift+s" # herdr default was prefix+s
+
+# tmux's ( and ) need shift; ctrl rolls on from the ctrl+a prefix and mirrors n/p for tabs
+previous_workspace = "prefix+ctrl+p"
+next_workspace = "prefix+ctrl+n"
+
+# bind | split-window -h / bind - split-window -v
+split_vertical = "prefix+|"
+split_horizontal = "prefix+minus"
+
+# bind -r H/J/K/L resize-pane 5 / bind -r m resize-pane -Z
+resize_pane_left = "prefix+shift+h"
+resize_pane_down = "prefix+shift+j"
+resize_pane_up = "prefix+shift+k"
+resize_pane_right = "prefix+shift+l"
+zoom = "prefix+m"
+
+# tmux defaults that herdr maps differently
+detach = "prefix+d"                         # d detach-client
+rename_tab = "prefix+comma"                 # , rename-window
+rename_workspace = "prefix+$"               # $ rename-session
+close_tab = "prefix+ampersand"              # & kill-window
+cycle_pane_next = "prefix+o"                # o select-pane next
+open_notification_target = "prefix+shift+o" # herdr default was prefix+o
+last_pane = "prefix+;"                      # ; last-pane
+edit_scrollback = "prefix+["                # [ copy-mode
+
+# herdr-reviewr: toggle the diff/review sidebar
+[[keys.command]]
+key = "prefix+f"
+type = "plugin_action"
+command = "persiyanov.reviewr.toggle"

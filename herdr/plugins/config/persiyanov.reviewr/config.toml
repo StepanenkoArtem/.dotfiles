@@ -1,0 +1,5 @@
+# reviewr settings; re-read on every refresh and toggle, no relaunch needed.
+
+# Start in the branch scope (working tree vs merge-base with the default branch),
+# so a freshly committed branch still shows its whole diff.
+default_scope = "branch"
