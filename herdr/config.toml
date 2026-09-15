@@ -1,0 +1,44 @@
+# herdr configuration. Symlinked to ~/.config/herdr/config.toml
+# Full annotated defaults: `herdr config default`
+#
+# This file replaces tmux/tmux.conf. Bindings that already match the old tmux
+# config are left at herdr's defaults rather than restated here.
+
+[theme]
+# Inherit the host terminal's palette (Ghostty: Monokai Pro Spectrum) instead
+# of layering a second colorscheme on top of it.
+name = "terminal"
+
+[terminal]
+# New panes and tabs open in the source pane's directory, as tmux did.
+new_cwd = "follow"
+
+[keys]
+# was: set -g prefix C-a
+prefix = "ctrl+a"
+
+# was: bind s choose-tree -sZ -O name
+# Takes prefix+s from herdr's settings panel, which moves aside.
+workspace_picker = "prefix+s"
+settings = "prefix+shift+s"
+
+# was: bind -r m resize-pane -Z
+zoom = "prefix+m"
+
+# was: bind A split-window -h  (one-handed side-by-side split, prefix is C-a)
+split_vertical = "prefix+shift+a"
+
+# Already identical to the old tmux binds, so left at herdr's defaults:
+#   focus_pane_left/down/up/right = prefix+h/j/k/l
+#   split_horizontal              = prefix+minus   (was: bind - split-window -v)
+#   mouse on, vi-style selection, copy-on-select
+
+[ui.toast]
+# The point of running herdr under Claude Code: state changes in background
+# workspaces (blocked / done) surface as macOS notifications. Ships off.
+delivery = "system"
+
+# Dropped from tmux.conf, no herdr equivalent needed:
+#   powerkit status bar      -> herdr's sidebar shows this
+#   resurrect + continuum    -> herdr's background server persists sessions
+#   if-shell auto-split      -> herdr restores workspaces instead

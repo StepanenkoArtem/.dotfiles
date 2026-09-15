@@ -1,3 +1,12 @@
+# Machine-local secrets — never commit
+.zshrc.local
+
+# Backups (install.sh writes these when it replaces an existing file)
+*.backup
+*.backup-*
+*.backup.*
+
+# Neovim scratch
 tt.*
 .tests
 doc/tags
@@ -6,3 +15,6 @@ debug
 foo.*
 *.log
 data
+
+# macOS
+.DS_Store

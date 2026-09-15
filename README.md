@@ -35,6 +35,6 @@ shortcuts set in the app (such as the F19 show/hide hotkey) in
 
 ## Adding a new tool
 
-1. Create a folder for it (e.g. `zsh/`)
+1. Create a folder for it (e.g. `atuin/`)
 2. Add a `link` call in `install.sh` for its target path
 3. Commit
