@@ -43,7 +43,23 @@ selection-clear-on-copy = true
 # the whole app (full windows with tabs + splits), not the quick terminal.
 quit-after-last-window-closed = false
 # One global binding does BOTH show and hide when the macOS global event tap
-# is healthy. If it only hides OR only shows, the Accessibility permission is
-# stale — reset it: `tccutil reset Accessibility com.mitchellh.ghostty`, then
-# relaunch Ghostty and re-grant. (Ghostty macOS bug, see issue #5872.)
-keybind = global:f10=toggle_visibility
+# is healthy. Hide works even when the tap is dead (Ghostty is focused, so the
+# key goes through the normal keybind path); show needs the tap.
+# Sporadic "hides but never shows again": macOS disables the CGEventTap
+# (timeout / Secure Input / sleep-wake) and 1.3.1 never re-enables it.
+# Fixed upstream in PR #12714 (merged 2026-05-22, not in 1.3.1 — tip builds only).
+# Until then: relaunch Ghostty, no reboot needed (wait for the old process to
+# exit, or `open` fails with LSOpen error -600):
+#   killall ghostty; while pgrep -xq ghostty; do sleep 0.2; done; open -a Ghostty
+# If a relaunch doesn't help, check for a stuck Secure Input (blocks ALL event
+# taps; a password field or a crashed app that never released it):
+#   ioreg -l -w 0 | grep -o '"kCGSSessionSecureInputPID"=[0-9]*'
+# No output = fine. If the PID is dead (`ps -p <pid>` empty), lock/unlock the
+# screen (ctrl+cmd+Q), or log out/in — that's what the reboot was fixing.
+# If it NEVER shows even right after launch, the Accessibility permission is
+# stale instead — `tccutil reset Accessibility com.mitchellh.ghostty`, relaunch,
+# re-grant (issue #5872).
+# Bound to F19, not F10: Karabiner-Elements (~/.config/karabiner/karabiner.json)
+# turns F10 into F19 everywhere except Screen Sharing, so F10 still reaches the
+# remote Mac there. A Ghostty global keybind can't exclude an app by itself.
+keybind = global:f19=toggle_visibility
