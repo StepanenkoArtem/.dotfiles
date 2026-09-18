@@ -1,5 +1,9 @@
-# Ghostty — native tabs/splits, defaults wherever possible.
+# Ghostty — a thin shell around tmux, defaults wherever possible.
 # Only settings that differ from `ghostty +show-config --default` live here.
+
+# Every window attaches to the tmux session "main", creating it on first launch.
+# Absolute path: a GUI-launched Ghostty gets launchd's minimal PATH without Homebrew.
+command = /opt/homebrew/bin/tmux new-session -A -s main
 
 # Restore windows, tabs, splits and their cwd after quit/relaunch (macOS only).
 window-save-state = always

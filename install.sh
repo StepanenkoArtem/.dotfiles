@@ -4,12 +4,15 @@
 # What this script does:
 #   1. Symlink ~/.config/nvim    -> $REPO_DIR/nvim
 #   2. Symlink ~/.config/ghostty -> $REPO_DIR/ghostty
-#   3. Symlink herdr's authored files into ~/.config/herdr (not the whole dir)
-#   4. Install herdr plugins that are not registered yet
+#   3. Symlink ~/.tmux.conf      -> $REPO_DIR/tmux/tmux.conf
+#   4. Clone TPM into ~/.tmux/plugins/tpm if missing
+#
+# After running, open tmux and press `prefix + I` (capital i) to install plugins.
 
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+TPM_DIR="$HOME/.tmux/plugins/tpm"
 
 # Create or refresh a symlink. Idempotent: if $target already points at $source,
 # skips. If $target exists otherwise, backs it up to ${target}.backup.<timestamp>
@@ -38,31 +41,15 @@ link() {
 # --- Step 1: symlinks --------------------------------------------------------
 link "$REPO_DIR/nvim" "$HOME/.config/nvim"
 link "$REPO_DIR/ghostty" "$HOME/.config/ghostty"
+link "$REPO_DIR/tmux/tmux.conf" "$HOME/.tmux.conf"
 
-# herdr keeps sockets, logs, session.json and plugins.json beside its config, so
-# link only the files we author.
-HERDR_DIR="$HOME/.config/herdr"
-link "$REPO_DIR/herdr/config.toml" "$HERDR_DIR/config.toml"
-link "$REPO_DIR/herdr/plugins/config/persiyanov.reviewr/config.toml" \
-  "$HERDR_DIR/plugins/config/persiyanov.reviewr/config.toml"
-link "$REPO_DIR/herdr/local-plugins/reviewr-autoopen" "$HERDR_DIR/local-plugins/reviewr-autoopen"
-
-# --- Step 2: herdr plugins ---------------------------------------------------
-if command -v herdr >/dev/null 2>&1; then
-  plugins="$(herdr plugin list 2>/dev/null || true)"
-  if ! grep -qF -- '- persiyanov.reviewr ' <<<"$plugins"; then
-    herdr plugin install persiyanov/herdr-reviewr --yes
-  else
-    echo "✓ herdr plugin persiyanov.reviewr already installed — skipping"
-  fi
-  if ! grep -qF -- '- local.reviewr-autoopen ' <<<"$plugins"; then
-    herdr plugin link "$HERDR_DIR/local-plugins/reviewr-autoopen"
-  else
-    echo "✓ herdr plugin local.reviewr-autoopen already linked — skipping"
-  fi
+# --- Step 2: TPM bootstrap ---------------------------------------------------
+if [ ! -d "$TPM_DIR" ]; then
+  echo "Cloning TPM into $TPM_DIR..."
+  git clone https://github.com/tmux-plugins/tpm "$TPM_DIR"
 else
-  echo "! herdr not found — skipping plugin install (rerun after installing herdr)"
+  echo "TPM already present at $TPM_DIR — skipping."
 fi
 
 echo
-echo "Done. Neovim will install its plugins on first launch."
+echo "Done. Start tmux and press prefix + I to install plugins."
