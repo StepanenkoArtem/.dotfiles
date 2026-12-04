@@ -9,6 +9,7 @@ My personal config files, portable across machines.
 ├── nvim/          # Neovim (LazyVim) config — symlinked to ~/.config/nvim
 ├── ghostty/       # Ghostty terminal config — symlinked to ~/.config/ghostty
 ├── tmux/          # tmux config — tmux.conf symlinked to ~/.tmux.conf
+├── rex/           # Rex terminal config (init.lua) — symlinked to ~/.config/rex
 ├── install.sh     # bootstrap script for a fresh machine
 ├── LICENSE
 └── README.md
@@ -27,10 +28,12 @@ plugins on first launch.
 
 ## Editing
 
-Edit files directly inside `~/.dotfiles/` — `~/.config/nvim`, `~/.config/ghostty` and `~/.tmux.conf` are symlinks, so
-changes are seen immediately. Reload tmux with `prefix + r`. Ghostty applies its config only on Reload Config (⌘⇧,) or
-restart. Keep the config in `~/.config/ghostty` only — a copy under
-`~/Library/Application Support/com.mitchellh.ghostty/` would override it.
+Edit files directly inside `~/.dotfiles/` — `~/.config/nvim`, `~/.config/ghostty`, `~/.config/rex` and `~/.tmux.conf`
+are symlinks, so changes are seen immediately. Reload tmux with `prefix + r`. Rex doesn't watch its config: apply
+`init.lua` with `rex config reload` (or `ctrl+a r`). Settings changed in the Rex app's Settings window live in macOS
+defaults (`com.superlogical.rex`), not in this repo. Ghostty applies its config only on Reload Config (⌘⇧,) or restart.
+Keep the config in `~/.config/ghostty` only — a copy under `~/Library/Application Support/com.mitchellh.ghostty/` would
+override it.
 
 ## Adding a new tool
 

@@ -5,7 +5,8 @@
 #   1. Symlink ~/.config/nvim    -> $REPO_DIR/nvim
 #   2. Symlink ~/.config/ghostty -> $REPO_DIR/ghostty
 #   3. Symlink ~/.tmux.conf      -> $REPO_DIR/tmux/tmux.conf
-#   4. Clone TPM into ~/.tmux/plugins/tpm if missing
+#   4. Symlink ~/.config/rex     -> $REPO_DIR/rex
+#   5. Clone TPM into ~/.tmux/plugins/tpm if missing
 #
 # After running, open tmux and press `prefix + I` (capital i) to install plugins.
 
@@ -42,6 +43,7 @@ link() {
 link "$REPO_DIR/nvim" "$HOME/.config/nvim"
 link "$REPO_DIR/ghostty" "$HOME/.config/ghostty"
 link "$REPO_DIR/tmux/tmux.conf" "$HOME/.tmux.conf"
+link "$REPO_DIR/rex" "$HOME/.config/rex"
 
 # --- Step 2: TPM bootstrap ---------------------------------------------------
 if [ ! -d "$TPM_DIR" ]; then
