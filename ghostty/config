@@ -63,7 +63,7 @@ quit-after-last-window-closed = false
 # If it NEVER shows even right after launch, the Accessibility permission is
 # stale instead — `tccutil reset Accessibility com.mitchellh.ghostty`, relaunch,
 # re-grant (issue #5872).
-# Bound to F19, not F10: Karabiner-Elements (~/.config/karabiner/karabiner.json)
-# turns F10 into F19 everywhere except Screen Sharing, so F10 still reaches the
-# remote Mac there. A Ghostty global keybind can't exclude an app by itself.
-keybind = global:f19=toggle_visibility
+# F10 (sent as F19 by Karabiner-Elements, ~/.config/karabiner/karabiner.json)
+# now toggles Rex (client.visibility.toggle in Rex's shortcuts.json), not Ghostty.
+# Uncomment to give it back to Ghostty — and remove the f19 binding from Rex.
+# keybind = global:f19=toggle_visibility
