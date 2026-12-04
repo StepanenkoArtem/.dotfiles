@@ -17,6 +17,18 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+-- Autoformat is off globally (vim.g.autoformat in options.lua); opt Terraform
+-- buffers back in. LazyVim checks the buffer-local vim.b.autoformat before the
+-- global, so this enables format-on-save (conform -> `terraform fmt`) only here.
+-- `tf` is what Neovim assigns to a new/empty *.tf until it is re-detected.
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("user_terraform_autoformat", { clear = true }),
+  pattern = { "terraform", "terraform-vars", "tf" },
+  callback = function(ev)
+    vim.b[ev.buf].autoformat = true
+  end,
+})
+
 -- Jinja templates get a compound filetype (e.g. `yaml.jinja` for
 -- `prometheus.yml.j2`). LazyVim resolves that to the base treesitter language
 -- (YAML) for BOTH indent and highlight — but the YAML grammar knows nothing

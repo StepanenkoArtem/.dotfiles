@@ -1,3 +1,29 @@
+-- Virtual lines never wrap (extmark virt_lines can only be truncated or scrolled), but the handler
+-- draws every "\n"-separated line of a message as its own virtual line. So wrap the message here.
+local VIRTUAL_LINE_PREFIX_WIDTH = 6 -- "└──── " drawn before the message
+
+local function wrap_diagnostic(diagnostic)
+  local win = vim.api.nvim_get_current_win()
+  local textoff = vim.fn.getwininfo(win)[1].textoff
+  local width = vim.api.nvim_win_get_width(win) - textoff - diagnostic.col - VIRTUAL_LINE_PREFIX_WIDTH - 1
+  width = math.max(width, 20)
+
+  local lines = {}
+  for _, paragraph in ipairs(vim.split(diagnostic.message, "\n", { trimempty = true })) do
+    local line = ""
+    for word in paragraph:gmatch("%S+") do
+      if line ~= "" and vim.fn.strdisplaywidth(line .. " " .. word) > width then
+        table.insert(lines, line)
+        line = word
+      else
+        line = line == "" and word or (line .. " " .. word)
+      end
+    end
+    table.insert(lines, line)
+  end
+  return table.concat(lines, "\n")
+end
+
 return {
   {
     "neovim/nvim-lspconfig",
@@ -12,7 +38,7 @@ return {
       diagnostics = {
         underline = true,
         virtual_text = false,
-        virtual_lines = { current_line = true },
+        virtual_lines = { current_line = true, format = wrap_diagnostic },
         float = {
           border = "rounded",
         },
