@@ -40,7 +40,6 @@ link "$REPO_DIR/rex" "$HOME/.config/rex"
 # --- Step 2: symlinks --------------------------------------------------------
 link "$REPO_DIR/zsh/.zshrc"       "$HOME/.zshrc"
 link "$REPO_DIR/nvim"             "$HOME/.config/nvim"
-link "$REPO_DIR/ghostty/config"   "$HOME/.config/ghostty/config"
 link "$REPO_DIR/herdr/config.toml" "$HOME/.config/herdr/config.toml"
 
 echo
